@@ -63,6 +63,9 @@ var RunCmd = &cobra.Command{
 
 func runCmdFunc(cmd *cobra.Command, args []string) error {
 	qps := cobrautil.MustGetInt(cmd, "qps")
+	if qps < 1 {
+		return fmt.Errorf("--qps must be at least 1, got %d", qps)
+	}
 	stepTimeout := cobrautil.MustGetDuration(cmd, "step-timeout")
 	stepInterval := cobrautil.MustGetDuration(cmd, "step-interval")
 	stepRandomization := cobrautil.MustGetBool(cmd, "randomize-starting-step")
