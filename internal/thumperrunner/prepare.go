@@ -22,6 +22,12 @@ import (
 // Prepare transforms a loaded yaml script into one that can be efficiently executed.
 func Prepare(inputs []*config.Script) (prepared []*ExecutableScript, err error) {
 	for _, input := range inputs {
+		// A script without steps has nothing to execute, and workers pick the
+		// next step modulo the step count.
+		if len(input.Steps) == 0 {
+			return prepared, fmt.Errorf("script %q has no steps", input.Name)
+		}
+
 		steps := make([]executableStep, 0, len(input.Steps))
 
 		for _, rawStep := range input.Steps {
