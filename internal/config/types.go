@@ -139,6 +139,20 @@ func convertValue(path string, v interface{}) (*structpb.Value, error) {
 				NumberValue: float64(v),
 			},
 		}, nil
+	// The yaml decoder produces int64 for negative integers and uint64 for
+	// all other integers.
+	case int64:
+		return &structpb.Value{
+			Kind: &structpb.Value_NumberValue{
+				NumberValue: float64(v),
+			},
+		}, nil
+	case uint64:
+		return &structpb.Value{
+			Kind: &structpb.Value_NumberValue{
+				NumberValue: float64(v),
+			},
+		}, nil
 	case float64:
 		return &structpb.Value{
 			Kind: &structpb.Value_NumberValue{
